@@ -229,8 +229,21 @@ h1{font-size:clamp(2.4rem,5.6vw,4.3rem)}
 .badge{flex:0 1 290px;width:290px;margin:0}
 .book{flex:1 1 340px;max-width:390px;width:100%;margin:0}
 }
-@media(min-width:960px){body{background-attachment:fixed}.laptop{translate:0 calc(var(--sy,0)*.05px)}.badge{translate:0 calc(var(--sy,0)*-.04px)}}
-@media(min-width:1100px){.mug{right:0;bottom:1.2rem;width:90px;translate:0 calc(var(--sy,0)*-.14px)}.esp{left:46%;right:auto;bottom:.4rem;width:130px;translate:0 calc(var(--sy,0)*-.08px)}}
+@media(min-width:960px){
+body{background-attachment:fixed}
+.desk{min-height:calc(100vh - 4.5rem);min-height:calc(100svh - 4.5rem);align-content:center;padding-block:clamp(.5rem,1.5vh,1.2rem);gap:clamp(2rem,3vw,3.2rem)}
+.intro h1{font-size:clamp(1.9rem,2.8vw,3.1rem);max-width:17ch;margin-bottom:.7rem;line-height:1.1}
+.intro .lead{font-size:1rem;line-height:1.52;max-width:48ch;margin:0 0 1rem}
+.laptop{margin-top:1rem;max-width:480px;translate:0 calc(var(--sy,0)*.05px)}
+.laptop .screen{padding:.65rem .85rem .85rem}
+.laptop pre{font-size:.72rem;line-height:1.45}
+.side{gap:1.4rem;padding-top:0}
+.badge{padding:1rem 1.15rem;padding-top:1.15rem;border-top-width:20px;translate:0 calc(var(--sy,0)*-.04px)}
+.book{padding:1rem 1.25rem 1.1rem 2rem}
+.book h3{font-size:1.65rem;margin-bottom:.35rem}
+.status li{margin-bottom:.45rem;font-size:.9rem;line-height:1.35}
+}
+@media(min-width:1100px){.mug{right:0;bottom:1.5rem;width:90px;translate:0 calc(var(--sy,0)*-.14px)}.esp{left:46%;right:auto;bottom:1rem;width:130px;translate:0 calc(var(--sy,0)*-.08px)}}
 @media(hover:none){.paper:hover{transform:rotate(var(--r,0deg))}.paper:active{transform:rotate(0) translateY(-3px)}.btn:hover{transform:none}}
 /* scroll reveal: berulang saat masuk dan keluar layar, ke arah scroll */
 .motion [data-r]{opacity:0;transition:opacity .6s ease var(--d,0s),translate .9s cubic-bezier(.2,.8,.2,1) var(--d,0s),rotate .9s cubic-bezier(.2,.8,.2,1) var(--d,0s),scale .9s cubic-bezier(.2,.8,.2,1) var(--d,0s),clip-path .8s cubic-bezier(.6,0,.2,1) var(--d,0s),transform .2s}

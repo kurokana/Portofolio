@@ -29,7 +29,7 @@
   var y = document.getElementById('year');
   if (y) y.textContent = new Date().getFullYear();
   var coarse = matchMedia('(pointer: coarse)').matches, hint = document.getElementById('note-hint');
-  if (coarse && hint) hint.textContent = 'Catatan tempel ini hidup. Coba tap satu.';
+  if (coarse && hint) hint.textContent = 'Catatan tempel ini interaktif. Coba ketuk salah satunya.';
   document.querySelectorAll('.note').forEach(function (n) {
     if (coarse) {
       n.addEventListener('click', function () { n.classList.remove('wig'); void n.offsetWidth; n.classList.add('wig'); });
@@ -50,145 +50,145 @@
     n.addEventListener('pointercancel', function () { n.classList.remove('drag'); });
   });
 
-  /* ===== Pop-up Detail Proyek & Dokumentasi Bukti ===== */
+  /* ===== Project Detail Modal Data ===== */
   var PROJECTS = {
     'virtual-guide': {
       title: 'Virtual Guide Pekon Margodadi',
       stamp: 'SKRIPSI',
       cat: 'Skripsi & PkM-Ins • Universitas Lampung',
-      desc: 'Chatbot layanan informasi publik desa berbasis Retrieval-Augmented Generation (RAG). Terintegrasi langsung dengan WhatsApp warga dan portal website Pekon Margodadi, dilengkapi dashboard admin dengan fitur human-in-the-loop takeover untuk kasus percakapan kompleks.',
-      evidenceTitle: 'Bukti Alur & Pengujian Lapangan',
-      evidenceStatus: 'Diuji & Aktif',
-      flow: ['Warga (WhatsApp/Web)', 'WAHA HTTP API', 'RAG (pgvector)', 'Admin Dashboard Handoff'],
+      desc: 'Sistem asisten virtual berbasis Retrieval-Augmented Generation (RAG) untuk melayani informasi publik di Pekon Margodadi. Terintegrasi ke portal web dan WhatsApp warga melalui WAHA, serta dilengkapi dashboard admin untuk memantau obrolan dan mengambil alih respons secara langsung (human-in-the-loop).',
+      evidenceTitle: 'Arsitektur & Implementasi',
+      evidenceStatus: 'Diuji di Lapangan',
+      flow: ['Warga (Web / WA)', 'WAHA API', 'RAG (pgvector)', 'Admin Handoff'],
       points: [
-        '<b>Retrieval Regulasi Akurat:</b> Mengindeks dokumen Perdes, prosedur administrasi surat domisili, dan panduan bansos dengan akurasi retrieval relevan >90%.',
-        '<b>Human-in-the-Loop Takeover:</b> Notifikasi instan ke admin desa saat bot mendeteksi percakapan berisiko tinggi; admin dapat langsung membalas lewat dashboard tanpa memutuskan koneksi WA.',
-        '<b>Pengabdian Lapangan PkM-Ins:</b> Telah diuji coba kepada pamong desa dan diserahterimakan pada program Pengabdian Masyarakat Margodadi (September 2026).'
+        '<b>Pencarian Dokumen Layanan (RAG):</b> Mengindeks peraturan desa (Perdes), alur administrasi surat, dan panduan layanan publik agar jawaban tetap mengacu pada sumber resmi pekon.',
+        '<b>Mekanisme Human Handoff:</b> Admin dapat memantau percakapan secara terpusat di dashboard dan langsung mengambil alih balasan WhatsApp warga saat pertanyaan membutuhkan penanganan staf.',
+        '<b>Implementasi PkM-Ins &amp; Skripsi:</b> Layanan telah diserahterimakan dan diuji bersama perangkat desa pada program PkM-Ins Margodadi (September 2026), sementara modul monitoring terus dikembangkan untuk skripsi.'
       ],
-      stack: ['React', 'Laravel', 'PostgreSQL', 'pgvector', 'WAHA', 'Tailwind CSS'],
+      stack: ['React', 'Laravel', 'PostgreSQL', 'pgvector', 'WAHA'],
       links: [{ text: 'Diskusikan Proyek', url: '#kontak', primary: true }]
     },
     'dms-rs': {
       title: 'Document Management System (DMS)',
       stamp: 'KP',
       cat: 'Kerja Praktik • RS Bintang Amin',
-      desc: 'Pengembangan dan integrasi sistem arsip dokumen rekam medis digital rumah sakit. Bertindak sebagai System Integrator yang menghubungkan komponen input berkas pasien, indexing nomor rekam medis, dan hak akses antar unit poliklinik.',
-      evidenceTitle: 'Bukti Integrasi & Validasi RS',
+      desc: 'Pengembangan dan integrasi Document Management System (DMS) untuk pengelolaan arsip rekam medis rumah sakit. Berperan sebagai System Integrator untuk memastikan alur unggah berkas, indeks nomor rekam medis, dan kontrol akses antar unit berjalan selaras.',
+      evidenceTitle: 'Alur Integrasi & Lingkup Kerja',
       evidenceStatus: 'Selesai Agustus 2026',
-      flow: ['Pemberkasan Pasien', 'OCR & Indexing RM', 'RBAC Security Unit', 'Distribusi Poliklinik'],
+      flow: ['Input Berkas Pasien', 'Indeks Rekam Medis', 'Kontrol Akses (RBAC)', 'Akses Unit Terkait'],
       points: [
-        '<b>Arsip Digital Terpusat:</b> Menghilangkan risiko berkas medis fisik tercecer atau rusak dengan sistem indexing nomor rekam medis unik dan penyimpanan aman.',
-        '<b>Keamanan Hak Akses (RBAC):</b> Membatasi visibilitas dokumen riwayat pasien secara ketat hanya untuk dokter penanggung jawab, perawat poliklinik, dan petugas rekam medis berwenang.',
-        '<b>Selesai Kerja Praktik:</b> Implementasi dan pengujian fungsionalitas sistem telah diverifikasi oleh tim IT RS Bintang Amin (Agustus 2026).'
+        '<b>Digitalisasi &amp; Indeks Terpusat:</b> Menyatukan pengarsipan berkas berbasis nomor rekam medis agar dokumen pasien lebih mudah ditelusuri dan meminimalkan risiko tercecer.',
+        '<b>Pembatasan Akses Berbasis Peran:</b> Mengatur visibilitas dokumen sesuai hak akses masing-masing unit layanan dan petugas rekam medis yang berwenang.',
+        '<b>Integrasi Antar Modul:</b> Menjembatani alur data antar komponen sistem serta memverifikasi kelancaran proses bersama tim IT RS Bintang Amin (selesai Agustus 2026).'
       ],
-      stack: ['PHP', 'Laravel', 'MySQL', 'REST API', 'PDF.js', 'Bootstrap'],
-      links: [{ text: 'Hubungi untuk Info', url: '#kontak', primary: true }]
+      stack: ['System Integration', 'REST API', 'Laravel', 'MySQL', 'RBAC'],
+      links: [{ text: 'Hubungi untuk Detail', url: '#kontak', primary: true }]
     },
     'claude-docx': {
       title: 'Claude File Generator',
       stamp: 'WEB',
-      cat: 'Aplikasi Web Serverless',
-      desc: 'Aplikasi web serverless yang menjalankan kode JavaScript buatan Claude AI langsung di browser pengguna (sandbox client-side), lalu mengompilasi dan mengunduh hasilnya sebagai dokumen .docx, diagram Draw.io XML, spreadsheet .csv, atau .xml tanpa memerlukan server backend.',
-      evidenceTitle: 'Bukti Aplikasi & Multi-Format Exporter',
-      evidenceStatus: 'Live Demo Aktif',
-      flow: ['Prompt / Kode Claude', 'Browser Sandbox Worker', 'HTML5 Blob Compiler', 'Unduh .docx / .drawio'],
+      cat: 'Aplikasi Web Client-Side',
+      desc: 'Utilitas web yang berjalan penuh di sisi klien (client-side) untuk mengeksekusi skrip JavaScript buatan Claude AI langsung di browser, lalu mengonversi hasilnya menjadi dokumen siap unduh dalam format .docx, .drawio, .csv, maupun .xml tanpa perlu server backend.',
+      evidenceTitle: 'Alur Pemrosesan Client-Side',
+      evidenceStatus: 'Demo Aktif',
+      flow: ['Skrip JS Claude', 'Eksekusi di Browser', 'HTML5 Blob', 'Ekspor .docx / .drawio'],
       points: [
-        '<b>100% Client-Side & Bebas Server:</b> Kompilasi binary file dilakukan langsung di memori browser dengan HTML5 Blob API, menjamin privasi data pengguna tanpa ada berkas yang diunggah ke cloud.',
-        '<b>Generator Multi-Format:</b> Mendukung output dokumen Microsoft Word (.docx), diagram arsitektur Draw.io (.drawio), spreadsheet CSV terstruktur, dan berkas XML.',
-        '<b>Live Demo Publik:</b> Telah diuji dan diakses publik secara stabil untuk mengonversi hasil otomasi AI menjadi berkas kerja nyata.'
+        '<b>Pemrosesan Lokal di Browser:</b> Seluruh proses kompilasi berkas memanfaatkan HTML5 Blob langsung di perangkat pengguna tanpa mengunggah konten ke server eksternal.',
+        '<b>Dukungan Multi-Format:</b> Menghasilkan dokumen Word (.docx), diagram Draw.io (.drawio), data tabel (.csv), hingga struktur .xml dalam satu alur kerja.',
+        '<b>Akses Web Tanpa Instalasi:</b> Dapat dijalankan langsung lewat browser sebagai alat bantu konversi output kode AI menjadi berkas siap pakai.'
       ],
-      stack: ['JavaScript (ES6+)', 'docx.js', 'HTML5 Blob', 'FileSaver.js', 'CSS3'],
+      stack: ['JavaScript', 'docx', 'HTML5 Blob'],
       links: [
-        { text: 'Buka Live Demo ↗', url: 'http://claudedocx.prakpksi.my.id', primary: true },
-        { text: 'Kode GitHub ↗', url: 'https://github.com/kurokana/Claude-File-Generator', primary: false }
+        { text: 'Buka Demo ↗', url: 'http://claudedocx.prakpksi.my.id', primary: true },
+        { text: 'Lihat Kode ↗', url: 'https://github.com/kurokana/Claude-File-Generator', primary: false }
       ]
     },
     'smartplants': {
       title: 'SmartPlants IoT Platform',
       stamp: 'IoT',
-      cat: 'IoT & Telemetri Presisi',
-      desc: 'Sistem automasi irigasi pintar berbasis mikrokontroler ESP8266/ESP32. Memadukan sensor kelembapan tanah, sensor suhu dan kelembapan udara DHT22, serta sensor warna TCS3200 untuk memantau indikator klorofil daun tanaman.',
-      evidenceTitle: 'Bukti Telemetri & Kontrol Aktuator',
-      evidenceStatus: 'Hardware & Dashboard Teruji',
-      flow: ['ESP32 + 3x Sensor', 'MQTT Broker (10s)', 'Laravel Dashboard', 'Auto Relay Pompa'],
+      cat: 'IoT & Dashboard Pemantauan',
+      desc: 'Platform pemantauan dan penyiraman tanaman otomatis berbasis mikrokontroler ESP8266/ESP32. Menggabungkan pembacaan kelembapan tanah, suhu dan kelembapan udara (DHT22), serta sensor warna daun (TCS3200) yang terhubung ke dashboard web Laravel.',
+      evidenceTitle: 'Arsitektur Telemetri & Kontrol',
+      evidenceStatus: 'Hardware & Web Terintegrasi',
+      flow: ['ESP32/8266 + Sensor', 'Sinkronisasi Data', 'Dashboard Laravel', 'Kontrol Relay Pompa'],
       points: [
-        '<b>Penyiraman Otomatis Cerdas:</b> Pompa air aktif otomatis saat kelembapan tanah turun di bawah ambang batas (contoh <40%) dan berhenti setelah mencapai saturasi air optimal.',
-        '<b>Deteksi Spektrum Daun:</b> Sensor TCS3200 membaca nilai intensitas warna RGB daun untuk mendeteksi tanda awal klorosis (kekurangan nutrisi tanaman).',
-        '<b>Dashboard Telemetri Real-time:</b> Riwayat grafik fluktuasi kelembapan tanah dan kontrol manual pompa jarak jauh melalui dashboard web Laravel.'
+        '<b>Otomasi Penyiraman:</b> Pompa air dikendalikan melalui modul relay berdasarkan ambang batas kelembapan tanah yang dibaca sensor.',
+        '<b>Pemantauan Kondisi Daun &amp; Lingkungan:</b> Mengumpulkan data suhu dan kelembapan udara dari DHT22 serta pembacaan nilai RGB daun dari TCS3200 sebagai indikator awal kondisi tanaman.',
+        '<b>Dashboard Kontrol Web:</b> Menyajikan riwayat data sensor dan opsi kendali pompa jarak jauh melalui antarmuka Laravel dan basis data MySQL.'
       ],
-      stack: ['C++', 'ESP32 / ESP8266', 'Laravel', 'MySQL', 'MQTT', 'Tailwind CSS'],
+      stack: ['C++', 'ESP32 / ESP8266', 'Laravel', 'MySQL', 'Tailwind'],
       links: [
-        { text: 'Kode GitHub ↗', url: 'https://github.com/kurokana/SmartPlants-IOT', primary: true }
+        { text: 'Lihat Kode ↗', url: 'https://github.com/kurokana/SmartPlants-IOT', primary: true }
       ]
     },
     '9drive': {
       title: '9Drive Storage Gateway',
       stamp: 'CLOUD',
-      cat: 'Virtual Cloud Storage Pooling',
-      desc: 'Solusi penyimpanan terdistribusi yang menyatukan multiple akun Google Drive gratisan menjadi satu volume virtual drive berkapasitas besar dengan sistem file chunking dan pembagian berkas otomatis.',
-      evidenceTitle: 'Bukti Agregasi Kuota & Virtual Disk',
+      cat: 'Agregasi Penyimpanan Cloud',
+      desc: 'Aplikasi web yang menyatukan beberapa akun Google Drive ke dalam satu antarmuka penyimpanan virtual. Berkas dikelola melalui mekanisme pemecahan (chunking) dan distribusi otomatis ke akun yang memiliki sisa kapasitas.',
+      evidenceTitle: 'Alur Distribusi & Kuota',
       evidenceStatus: 'Prototipe Fungsional',
-      flow: ['Unggah Berkas', 'File Chunking (4MB)', 'OAuth Router (Node 1/2/3)', 'Pool 45GB Bersatu'],
+      flow: ['Unggah Berkas', 'File Chunking', 'Routing OAuth Akun', 'Ruang Virtual Terpadu'],
       points: [
-        '<b>Agregasi Kuota Akun:</b> Menggabungkan kuota (contoh: 3 akun x 15GB = 45GB kuota tunggal) tanpa perlu repot berganti-ganti akun Google.',
-        '<b>Algoritma Chunking Terdistribusi:</b> Berkas berukuran besar dipecah menjadi potongan-potongan terenkripsi dan didistribusikan ke akun dengan sisa kuota terbanyak.',
-        '<b>File Explorer Modern:</b> Antarmuka manajemen file berbasis Next.js yang bersih dengan visualisasi kapasitas kuota total.'
+        '<b>Penggabungan Kuota Multi-Akun:</b> Menampilkan total kapasitas dari beberapa akun Google Drive yang terhubung dalam satu tampilan terpusat.',
+        '<b>Chunking &amp; Distribusi Otomatis:</b> Memecah berkas dan menyalurkannya ke node akun dengan sisa ruang penyimpanan yang tersedia.',
+        '<b>Antarmuka Pengelolaan Berkas:</b> Dibangun dengan Next.js dan TypeScript untuk memudahkan unggah, penelusuran, dan pemantauan kuota gabungan.'
       ],
-      stack: ['TypeScript', 'Next.js', 'Google Drive API', 'OAuth 2.0', 'Tailwind CSS'],
+      stack: ['TypeScript', 'Next.js', 'Google Drive API', 'OAuth 2.0'],
       links: [
-        { text: 'Kode GitHub ↗', url: 'https://github.com/kurokana/9drive', primary: true }
+        { text: 'Lihat Kode ↗', url: 'https://github.com/kurokana/9drive', primary: true }
       ]
     },
     'photobioreactor': {
       title: 'IoT Photobioreactor Membran',
       stamp: 'RISET',
-      cat: 'Bioteknologi x Sistem Tertanam',
-      desc: 'Sistem instrumentasi dan kontrol otomatis fotobioreaktor membran untuk budidaya mikroalga Chlorella sorokiniana. Mengukur parameter fisik-kimiawi kultur alga secara kontinu dan mengatur siklus pembersihan membran (backwash).',
-      evidenceTitle: 'Bukti Instrumentasi Sensor & Automasi',
+      cat: 'Riset • Bioteknologi & IoT',
+      desc: 'Sistem instrumentasi dan kendali otomatis untuk riset fotobioreaktor membran pada budidaya mikroalga Chlorella sorokiniana. Memantau parameter kultur secara kontinu dan mengatur siklus pembersihan membran (backwash).',
+      evidenceTitle: 'Alur Telemetri & Kontrol Riset',
       evidenceStatus: 'Riset Laboratorium',
-      flow: ['Probe pH & O2 Terlarut', 'Microcontroller ADC', 'FastAPI Telemetry', 'Pompa Backwash Otomatis'],
+      flow: ['Sensor pH, DO & Turbiditas', 'Mikrokontroler', 'MQTT & FastAPI', 'Pompa Backwash'],
       points: [
-        '<b>Pemantauan Kontinu 24/7:</b> Pengukuran telemetri stabil untuk pH (target 6.8–7.5), kadar oksigen terlarut (Dissolved Oxygen), dan turbiditas mikroalga.',
-        '<b>Pembersihan Membran Cerdas:</b> Mencegah penumpukan bio-fouling membran dengan memicu siklus backwash otomatis saat turbiditas melebihi ambang batas saturasi.',
-        '<b>Komunikasi Latensi Rendah:</b> Data sensor dipublikasikan via broker MQTT ke backend Python FastAPI untuk pencatatan eksperimen ilmiah.'
+        '<b>Pemantauan Parameter Kultur:</b> Membaca kondisi pH, kadar oksigen terlarut (DO), dan tingkat kekeruhan (turbiditas) media kultur secara berkala.',
+        '<b>Siklus Backwash Otomatis:</b> Mengaktifkan pompa pembersih membran ketika nilai turbiditas melewati ambang batas untuk mengurangi penyumbatan (bio-fouling).',
+        '<b>Pencatatan Data Eksperimen:</b> Mengirimkan telemetri sensor melalui protokol MQTT ke backend Python FastAPI guna keperluan analisis riset.'
       ],
-      stack: ['C++', 'Python', 'FastAPI', 'MQTT', 'Sensor pH & DO', 'SQLite'],
+      stack: ['C++', 'Python', 'FastAPI', 'MQTT'],
       links: [{ text: 'Diskusikan Riset', url: '#kontak', primary: true }]
     },
     'smartroom': {
       title: 'SmartRoom ESP32',
       stamp: 'FIRMWARE',
-      cat: 'Embedded RTOS & Room Automation',
-      desc: 'Firmware otomasi ruangan hemat daya yang memanfaatkan arsitektur Real-Time Operating System (FreeRTOS) di mikrokontroler ESP32 dual-core. Mengatur penjadwalan sensor, relay peralatan listrik, dan protokol komunikasi IoT tanpa blocking.',
-      evidenceTitle: 'Bukti Multitasking RTOS & Failsafe',
-      evidenceStatus: 'Firmware Stabil',
-      flow: ['Core 0: MQTT & WiFi', 'Core 1: Sensor & Relays', 'FreeRTOS Queue', 'Zero-Hang Failsafe'],
+      cat: 'Firmware Embedded & FreeRTOS',
+      desc: 'Firmware otomasi ruangan berbasis mikrokontroler ESP32 dengan arsitektur FreeRTOS. Mengelola pembacaan sensor lingkungan, penjadwalan berbasis timer interrupt, kontrol relay perangkat listrik, serta komunikasi MQTT secara paralel.',
+      evidenceTitle: 'Arsitektur Task & Keandalan',
+      evidenceStatus: 'Firmware Aktif',
+      flow: ['Task Sensor & Timer', 'Task MQTT & Jaringan', 'Antrean FreeRTOS', 'Kontrol Relay'],
       points: [
-        '<b>Isolasi Task FreeRTOS:</b> Pembagian beban kerja ke beberapa task terpisah (SensorTask, NetworkTask, RelayTask) sehingga jaringan internet lambat tidak memperlambat respon saklar fisik.',
-        '<b>Failsafe Offline Mode:</b> Status relay dan timer jadwal lampu disimpan di Non-Volatile Storage (NVS), memastikan ruangan tetap beroperasi normal meski koneksi WiFi terputus.',
-        '<b>Zero Memory Leak:</b> Diuji berjalan kontinu selama berhari-hari tanpa memory fragmentation atau restart tak terduga.'
+        '<b>Pemisahan Task FreeRTOS:</b> Memisahkan eksekusi pembacaan sensor, timer interrupt, dan komunikasi jaringan ke task berbeda agar respons kontrol tetap stabil.',
+        '<b>Penjadwalan &amp; Kendali Relay:</b> Mengatur nyala-mati perangkat ruangan baik melalui jadwal otomatis maupun perintah jarak jauh via MQTT.',
+        '<b>Arsitektur Non-Blocking:</b> Dirancang agar gangguan koneksi jaringan tidak menghentikan fungsi kontrol utama di sisi mikrokontroler.'
       ],
-      stack: ['C++', 'FreeRTOS', 'Arduino Core ESP32', 'MQTT', 'NVS Storage'],
+      stack: ['C++', 'FreeRTOS', 'ESP32', 'MQTT'],
       links: [
-        { text: 'Kode GitHub ↗', url: 'https://github.com/kurokana/SmartRoomESP32', primary: true }
+        { text: 'Lihat Kode ↗', url: 'https://github.com/kurokana/SmartRoomESP32', primary: true }
       ]
     },
     'segmentasi-citra': {
       title: 'Segmentasi Citra Digital',
       stamp: 'CV',
-      cat: 'Computer Vision & Analisis Pola',
-      desc: 'Implementasi algoritma pengolahan citra digital untuk segmentasi dan isolasi objek target dari latar belakang berpola kompleks, memadukan transformasi ruang warna (HSV/Lab), thresholding adaptif Otsu, dan operasi morfologi matematika.',
-      evidenceTitle: 'Bukti Pipeline Algoritma Citra',
-      evidenceStatus: 'Algoritma Terverifikasi',
-      flow: ['Input Citra RGB', 'Ruang Warna HSV', 'Otsu Thresholding', 'Morfologi & Kontur'],
+      cat: 'Pengolahan Citra Digital',
+      desc: 'Implementasi pipeline pengolahan citra digital menggunakan Python dan OpenCV untuk mengisolasi objek target dari latar belakang melalui pemisahan ruang warna, thresholding Otsu, penyaringan morfologi, dan ekstraksi fitur.',
+      evidenceTitle: 'Tahapan Pipeline Citra',
+      evidenceStatus: 'Repositori Publik',
+      flow: ['Input Citra RGB', 'Konversi Ruang Warna', 'Otsu Thresholding', 'Morfologi & Fitur'],
       points: [
-        '<b>Segmentasi Warna Adaptif:</b> Mengisolasi wilayah objek spesifik di bawah variasi intensitas cahaya melalui pemisahan channel warna Hue dan Saturation.',
-        '<b>Thresholding Bimodal Otsu:</b> Menghitung nilai ambang optimal pemisahan objek secara otomatis dengan memaksimalkan variansi antar kelas pixel.',
-        '<b>Pembersihan Noise & Ekstraksi Fitur:</b> Menghilangkan artefak bintik citra menggunakan operasi Opening-Closing dan menghitung luas kontur objek secara akurat.'
+        '<b>Segmentasi Berbasis Warna:</b> Memisahkan area objek dengan memanfaatkan transformasi ruang warna sebelum proses binerisasi.',
+        '<b>Thresholding Adaptif Otsu:</b> Menentukan nilai ambang binerisasi secara otomatis untuk memisahkan objek dari latar belakang.',
+        '<b>Pembersihan Morfologi &amp; Ekstraksi Fitur:</b> Mengurangi noise pada hasil segmentasi serta menghitung karakteristik area dan kontur objek.'
       ],
-      stack: ['Python', 'OpenCV', 'NumPy', 'Matplotlib'],
+      stack: ['Python', 'OpenCV', 'NumPy'],
       links: [
-        { text: 'Kode GitHub ↗', url: 'https://github.com/kurokana/Segmentasi', primary: true }
+        { text: 'Lihat Kode ↗', url: 'https://github.com/kurokana/Segmentasi', primary: true }
       ]
     }
   };
@@ -235,7 +235,9 @@
       linksHtml = '<div class="modal-actions">' +
         p.links.map(function (lnk) {
           var cls = lnk.primary ? 'btn p' : 'btn';
-          return '<a class="' + cls + '" href="' + lnk.url + '" target="_blank" rel="noopener">' + lnk.text + '</a>';
+          var isInternal = lnk.url && lnk.url.charAt(0) === '#';
+          var attrs = isInternal ? '' : ' target="_blank" rel="noopener"';
+          return '<a class="' + cls + '" href="' + lnk.url + '"' + attrs + '>' + lnk.text + '</a>';
         }).join('') +
         '<button type="button" class="btn modal-dismiss-btn">Tutup</button>' +
       '</div>';
@@ -248,8 +250,8 @@
       '<p class="modal-desc">' + p.desc + '</p>' +
       '<div class="evidence-box">' +
         '<div class="evidence-head">' +
-          '<b><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 12l2 2 4-4M12 2a10 10 0 1010 10A10 10 0 0012 2z"/></svg>' + (p.evidenceTitle || 'Dokumentasi & Bukti Lapangan') + '</b>' +
-          '<span class="evidence-status">' + (p.evidenceStatus || 'Terverifikasi') + '</span>' +
+          '<b><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 12l2 2 4-4M12 2a10 10 0 1010 10A10 10 0 0012 2z"/></svg>' + (p.evidenceTitle || 'Ringkasan Teknis & Alur') + '</b>' +
+          '<span class="evidence-status">' + (p.evidenceStatus || 'Selesai') + '</span>' +
         '</div>' +
         flowHtml +
         pointsHtml +
