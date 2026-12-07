@@ -17,6 +17,7 @@
     setNight(n);
     try { localStorage.setItem(KEY, n ? '1' : '0'); } catch (e) {}
   });
+
   var btn = document.getElementById('copy-mail');
   if (btn) btn.addEventListener('click', function () {
     var label = btn.textContent;
@@ -26,8 +27,10 @@
       setTimeout(function () { btn.textContent = label; }, 1600);
     }, function () {});
   });
+
   var y = document.getElementById('year');
   if (y) y.textContent = new Date().getFullYear();
+
   var coarse = matchMedia('(pointer: coarse)').matches, hint = document.getElementById('note-hint');
   if (coarse && hint) hint.textContent = 'Catatan tempel ini interaktif. Coba ketuk salah satunya.';
   document.querySelectorAll('.note').forEach(function (n) {
@@ -50,146 +53,177 @@
     n.addEventListener('pointercancel', function () { n.classList.remove('drag'); });
   });
 
-  /* ===== Project Detail Modal Data ===== */
+  /* ===== Project Detail Modal & Documentation Gallery ===== */
   var PROJECTS = {
     'virtual-guide': {
       title: 'Virtual Guide Pekon Margodadi',
-      stamp: 'SKRIPSI',
-      cat: 'Skripsi & PkM-Ins • Universitas Lampung',
-      desc: 'Sistem asisten virtual berbasis Retrieval-Augmented Generation (RAG) untuk melayani informasi publik di Pekon Margodadi. Terintegrasi ke portal web dan WhatsApp warga melalui WAHA, serta dilengkapi dashboard admin untuk memantau obrolan dan mengambil alih respons secara langsung (human-in-the-loop).',
-      evidenceTitle: 'Arsitektur & Implementasi',
-      evidenceStatus: 'Diuji di Lapangan',
-      flow: ['Warga (Web / WA)', 'WAHA API', 'RAG (pgvector)', 'Admin Handoff'],
+      stamp: 'SKRIPSI / PKM',
+      cat: 'Proyek Nyata • Pekon Margodadi, Ambarawa, Pringsewu',
+      desc: 'Chatbot layanan informasi publik dan direktori potensi UMKM berbasis Retrieval-Augmented Generation (RAG) untuk Pekon Margodadi, Ambarawa, Pringsewu. Terhubung ke portal web desa dan WhatsApp warga melalui WAHA, serta dilengkapi dashboard operator untuk memantau percakapan dan mengambil alih respons (human-in-the-loop).',
+      evidenceTitle: 'Arsitektur & Implementasi Lapangan',
+      evidenceStatus: 'Diterapkan & Dikembangkan',
+      flow: ['Warga (Web / WA)', 'WAHA API', 'RAG (pgvector)', 'Dashboard HITL'],
       points: [
-        '<b>Pencarian Dokumen Layanan (RAG):</b> Mengindeks peraturan desa (Perdes), alur administrasi surat, dan panduan layanan publik agar jawaban tetap mengacu pada sumber resmi pekon.',
-        '<b>Mekanisme Human Handoff:</b> Admin dapat memantau percakapan secara terpusat di dashboard dan langsung mengambil alih balasan WhatsApp warga saat pertanyaan membutuhkan penanganan staf.',
-        '<b>Implementasi PkM-Ins &amp; Skripsi:</b> Layanan telah diserahterimakan dan diuji bersama perangkat desa pada program PkM-Ins Margodadi (September 2026), sementara modul monitoring terus dikembangkan untuk skripsi.'
+        '<b>Portal Layanan &amp; Direktori UMKM:</b> Membantu warga menelusuri syarat administrasi (SKU, SKTM, e-KTP, domisili) sekaligus menampilkan potensi UMKM lokal Pekon Margodadi.',
+        '<b>Dashboard Monitoring Human-in-the-Loop:</b> Memantau analitik percakapan portal web dan WhatsApp serta antrean eskalasi agar operator pekon dapat mengambil alih balasan secara langsung.',
+        '<b>Pengabdian &amp; Serah Terima Pekon:</b> Telah disosialisasikan dan diserahterimakan di Balai Desa serta Kantor Pelayanan Administrasi Pekon Margodadi (Oktober–November 2026), sekaligus dikembangkan lebih lanjut sebagai topik skripsi.'
+      ],
+      media: [
+        { src: 'assets/img/projects/01-virtual-guide-margodadi/portal-layanan-pekon-margodadi.webp', w: 1280, h: 740, caption: 'Portal Layanan Cerdas Pekon Margodadi' },
+        { src: 'assets/img/projects/01-virtual-guide-margodadi/dashboard-monitoring-hitl-rag.webp', w: 1280, h: 736, caption: 'Dashboard Monitoring AI RAG & Antrean HITL' },
+        { src: 'assets/img/projects/01-virtual-guide-margodadi/sosialisasi-pkm-pekon-margodadi.webp', w: 1280, h: 720, caption: 'Sosialisasi Sistem kepada Perangkat Desa' },
+        { src: 'assets/img/projects/01-virtual-guide-margodadi/foto-bersama-perangkat-pekon.webp', w: 1280, h: 720, caption: 'Dokumentasi Tim & Perangkat Pekon Margodadi' },
+        { src: 'assets/img/projects/01-virtual-guide-margodadi/serah-terima-sistem-kantor-pekon.webp', w: 1280, h: 960, caption: 'Serah Terima di Kantor Pelayanan Administrasi' },
+        { src: 'assets/img/projects/01-virtual-guide-margodadi/dokumentasi-serah-terima-pekon.webp', w: 1280, h: 960, caption: 'Penyerahan Portal Virtual Guide Pekon Margodadi' }
       ],
       stack: ['React', 'Laravel', 'PostgreSQL', 'pgvector', 'WAHA'],
       links: [{ text: 'Diskusikan Proyek', url: '#kontak', primary: true }]
     },
-    'dms-rs': {
-      title: 'Document Management System (DMS)',
-      stamp: 'KP',
-      cat: 'Kerja Praktik • RS Bintang Amin',
-      desc: 'Pengembangan dan integrasi Document Management System (DMS) untuk pengelolaan arsip rekam medis rumah sakit. Berperan sebagai System Integrator untuk memastikan alur unggah berkas, indeks nomor rekam medis, dan kontrol akses antar unit berjalan selaras.',
-      evidenceTitle: 'Alur Integrasi & Lingkup Kerja',
-      evidenceStatus: 'Selesai Agustus 2026',
-      flow: ['Input Berkas Pasien', 'Indeks Rekam Medis', 'Kontrol Akses (RBAC)', 'Akses Unit Terkait'],
+    'persuratan-rsba': {
+      title: 'Sistem Persuratan RS Bintang Amin (PKCS#12)',
+      stamp: 'KP / RSBA',
+      cat: 'Proyek Nyata • Kerja Praktik RS Bintang Amin',
+      desc: 'Pengembangan dan integrasi sistem persuratan Rumah Sakit Bintang Amin dengan pengamanan sertifikat digital PKCS#12. Dilengkapi portal verifikasi keaslian dokumen resmi melalui pemindaian QR Code, input kode hash QR, maupun unggah berkas PDF.',
+      evidenceTitle: 'Alur Pengamanan & Verifikasi Surat',
+      evidenceStatus: 'Terintegrasi',
+      flow: ['Pembuatan Surat', 'Penandatanganan PKCS#12', 'QR & Hash Dokumen', 'Portal Verifikasi RSBA'],
       points: [
-        '<b>Digitalisasi &amp; Indeks Terpusat:</b> Menyatukan pengarsipan berkas berbasis nomor rekam medis agar dokumen pasien lebih mudah ditelusuri dan meminimalkan risiko tercecer.',
-        '<b>Pembatasan Akses Berbasis Peran:</b> Mengatur visibilitas dokumen sesuai hak akses masing-masing unit layanan dan petugas rekam medis yang berwenang.',
-        '<b>Integrasi Antar Modul:</b> Menjembatani alur data antar komponen sistem serta memverifikasi kelancaran proses bersama tim IT RS Bintang Amin (selesai Agustus 2026).'
+        '<b>Keamanan Sertifikat PKCS#12:</b> Menerapkan mekanisme penandatanganan digital berbasis PKCS#12 untuk menjaga keabsahan dan integritas dokumen persuratan rumah sakit.',
+        '<b>Verifikasi Multi-Metode:</b> Menyediakan halaman verifikasi publik RS Bintang Amin yang mendukung pemindaian QR Code kamera, input kode hash QR, serta validasi langsung dari unggahan berkas PDF.',
+        '<b>Integrasi Sistem Instansi:</b> Menyelaraskan alur pengesahan surat internal dengan modul verifikasi digital agar pengecekan dokumen berlangsung cepat dan akurat.'
       ],
-      stack: ['System Integration', 'REST API', 'Laravel', 'MySQL', 'RBAC'],
-      links: [{ text: 'Hubungi untuk Detail', url: '#kontak', primary: true }]
+      media: [
+        { src: 'assets/img/projects/02-persuratan-rsba-pkcs12/portal-verifikasi-surat-rsba-pkcs12.webp', w: 1280, h: 738, caption: 'Portal Verifikasi Keaslian Surat Digital RS Bintang Amin' }
+      ],
+      stack: ['PKCS#12', 'QR Verification', 'PDF Digital', 'System Integration'],
+      links: [{ text: 'Diskusikan Proyek', url: '#kontak', primary: true }]
     },
-    'claude-docx': {
-      title: 'Claude File Generator',
-      stamp: 'WEB',
-      cat: 'Aplikasi Web Client-Side',
-      desc: 'Utilitas web yang berjalan penuh di sisi klien (client-side) untuk mengeksekusi skrip JavaScript buatan Claude AI langsung di browser, lalu mengonversi hasilnya menjadi dokumen siap unduh dalam format .docx, .drawio, .csv, maupun .xml tanpa perlu server backend.',
-      evidenceTitle: 'Alur Pemrosesan Client-Side',
-      evidenceStatus: 'Demo Aktif',
-      flow: ['Skrip JS Claude', 'Eksekusi di Browser', 'HTML5 Blob', 'Ekspor .docx / .drawio'],
+    'display-antrian-rs': {
+      title: 'Display Antrian & Ruang RS Bintang Amin',
+      stamp: 'SISTEM RS',
+      cat: 'Proyek Nyata • RS Bintang Amin',
+      desc: 'Pengembangan sistem display informasi rumah sakit untuk layar publik dengan kontrol terpadu pada satu dashboard admin dan tampilan multi-view, mencakup rekapitulasi ketersediaan kamar rawat inap, jadwal tindakan kamar operasi, serta sinkronisasi cache data BPJS.',
+      evidenceTitle: 'Arsitektur Kontrol Multi-View',
+      evidenceStatus: 'Multi-View Aktif',
+      flow: ['1 Admin Panel', 'Mapping Display & IP', 'Cache & Jadwal RSBA', 'Layar Multi-View'],
       points: [
-        '<b>Pemrosesan Lokal di Browser:</b> Seluruh proses kompilasi berkas memanfaatkan HTML5 Blob langsung di perangkat pengguna tanpa mengunggah konten ke server eksternal.',
-        '<b>Dukungan Multi-Format:</b> Menghasilkan dokumen Word (.docx), diagram Draw.io (.drawio), data tabel (.csv), hingga struktur .xml dalam satu alur kerja.',
-        '<b>Akses Web Tanpa Instalasi:</b> Dapat dijalankan langsung lewat browser sebagai alat bantu konversi output kode AI menjadi berkas siap pakai.'
+        '<b>Kontrol Terpadu 1 Dashboard:</b> Mengelola perangkat monitor terdaftar (ID display dan IP Armbian), memetakan konten tiap layar, memantau data cache BPJS, log audit, dan pengaturan ruangan custom.',
+        '<b>Display Ketersediaan Kamar Rawat Inap:</b> Menampilkan rekapitulasi total tempat tidur, jumlah terisi, dan kamar tersedia secara real-time di area publik rumah sakit.',
+        '<b>Display Jadwal Kamar Operasi:</b> Menyajikan status tindakan operasi pasien (Menunggu, Berjalan, Selesai) per ruang OK dengan penyamaran nama pasien demi privasi.'
       ],
-      stack: ['JavaScript', 'docx', 'HTML5 Blob'],
-      links: [
-        { text: 'Buka Demo ↗', url: 'http://claudedocx.prakpksi.my.id', primary: true },
-        { text: 'Lihat Kode ↗', url: 'https://github.com/kurokana/Claude-File-Generator', primary: false }
-      ]
+      media: [
+        { src: 'assets/img/projects/03-display-antrian-rs/display-ketersediaan-kamar-rsba.webp', w: 1280, h: 732, caption: 'Display Publik Ketersediaan Kamar Rawat Inap RSBA' },
+        { src: 'assets/img/projects/03-display-antrian-rs/display-jadwal-kamar-operasi-rsba.webp', w: 1280, h: 732, caption: 'Display Jadwal & Status Kamar Operasi 1' },
+        { src: 'assets/img/projects/03-display-antrian-rs/panel-admin-mapping-monitor-rsba.webp', w: 1280, h: 856, caption: 'Display Monitor Admin Panel & Pemetaan Konten' }
+      ],
+      stack: ['Laravel 12', 'Livewire', 'Multi-View Display', 'BPJS Cache', 'Armbian'],
+      links: [{ text: 'Diskusikan Proyek', url: '#kontak', primary: true }]
     },
-    'smartplants': {
-      title: 'SmartPlants IoT Platform',
-      stamp: 'IoT',
-      cat: 'IoT & Dashboard Pemantauan',
-      desc: 'Platform pemantauan dan penyiraman tanaman otomatis berbasis mikrokontroler ESP8266/ESP32. Menggabungkan pembacaan kelembapan tanah, suhu dan kelembapan udara (DHT22), serta sensor warna daun (TCS3200) yang terhubung ke dashboard web Laravel.',
-      evidenceTitle: 'Arsitektur Telemetri & Kontrol',
-      evidenceStatus: 'Hardware & Web Terintegrasi',
-      flow: ['ESP32/8266 + Sensor', 'Sinkronisasi Data', 'Dashboard Laravel', 'Kontrol Relay Pompa'],
+    'kotak-sampah-iot': {
+      title: 'Kotak Sampah Pintar IoT Ponpes Al-Asy\'ariah',
+      stamp: 'IoT / PKM',
+      cat: 'Proyek Nyata • PKM DIPA FT Universitas Lampung',
+      desc: 'Pengembangan sistem tempat sampah otomatis berbasis IoT yang terkoneksi internet untuk mendukung pemberdayaan pengelola lingkungan di Pondok Pesantren Al-Asy\'ariah Margodadi, Pringsewu.',
+      evidenceTitle: 'Implementasi & Penyerahan Lapangan',
+      evidenceStatus: 'Diserahterimakan',
+      flow: ['Sensor Ultrasonik', 'Node Mikrokontroler', 'Konektivitas Internet', 'Pemantauan Kapasitas'],
       points: [
-        '<b>Otomasi Penyiraman:</b> Pompa air dikendalikan melalui modul relay berdasarkan ambang batas kelembapan tanah yang dibaca sensor.',
-        '<b>Pemantauan Kondisi Daun &amp; Lingkungan:</b> Mengumpulkan data suhu dan kelembapan udara dari DHT22 serta pembacaan nilai RGB daun dari TCS3200 sebagai indikator awal kondisi tanaman.',
-        '<b>Dashboard Kontrol Web:</b> Menyajikan riwayat data sensor dan opsi kendali pompa jarak jauh melalui antarmuka Laravel dan basis data MySQL.'
+        '<b>Deteksi Otomatis Berbasis Sensor:</b> Menggunakan sensor ultrasonik pada unit kotak sampah untuk mendeteksi objek dan kondisi kapasitas secara otomatis.',
+        '<b>Konektivitas IoT:</b> Menghubungkan perangkat tempat sampah ke jaringan internet guna mendukung pemantauan pengelolaan sampah lingkungan pesantren.',
+        '<b>Pemberdayaan Lingkungan Pesantren:</b> Diserahterimakan dan disosialisasikan bersama pengasuh serta santri Ponpes Al-Asy\'ariah Margodadi dalam program PKM Fakultas Teknik Universitas Lampung.'
       ],
-      stack: ['C++', 'ESP32 / ESP8266', 'Laravel', 'MySQL', 'Tailwind'],
-      links: [
-        { text: 'Lihat Kode ↗', url: 'https://github.com/kurokana/SmartPlants-IOT', primary: true }
-      ]
+      media: [
+        { src: 'assets/img/projects/04-kotak-sampah-iot-ponpes/penyerahan-kotak-sampah-iot-ponpes.webp', w: 1280, h: 1706, caption: 'Serah Terima Kotak Sampah Pintar IoT di Ponpes Al-Asy\'ariah' },
+        { src: 'assets/img/projects/04-kotak-sampah-iot-ponpes/dokumentasi-pkm-ponpes-al-asyariah.webp', w: 1280, h: 1706, caption: 'Dokumentasi Tim PKM FT Unila Bersama Pimpinan Pondok' },
+        { src: 'assets/img/projects/04-kotak-sampah-iot-ponpes/foto-bersama-santri-ponpes-margodadi.webp', w: 1280, h: 1706, caption: 'Foto Bersama Santri Ponpes Al-Asy\'ariah Margodadi' }
+      ],
+      stack: ['IoT', 'Sensor Ultrasonik', 'Mikrokontroler', 'Konektivitas Web'],
+      links: [{ text: 'Diskusikan Proyek', url: '#kontak', primary: true }]
     },
-    '9drive': {
-      title: '9Drive Storage Gateway',
-      stamp: 'CLOUD',
-      cat: 'Agregasi Penyimpanan Cloud',
-      desc: 'Aplikasi web yang menyatukan beberapa akun Google Drive ke dalam satu antarmuka penyimpanan virtual. Berkas dikelola melalui mekanisme pemecahan (chunking) dan distribusi otomatis ke akun yang memiliki sisa kapasitas.',
-      evidenceTitle: 'Alur Distribusi & Kuota',
-      evidenceStatus: 'Prototipe Fungsional',
-      flow: ['Unggah Berkas', 'File Chunking', 'Routing OAuth Akun', 'Ruang Virtual Terpadu'],
+    'smart-farming-surya': {
+      title: 'Smart Farming Energi Surya Desa Margodadi',
+      stamp: 'IoT / SURYA',
+      cat: 'Proyek Nyata • PKM Unggulan Universitas Lampung',
+      desc: 'Pengembangan sistem irigasi otomatis berbasis teknologi smart farming bertenaga panel surya untuk mendukung ketahanan pangan dan pemanfaatan energi bersih pada Kelompok Tani di Desa Margodadi, Kabupaten Pringsewu.',
+      evidenceTitle: 'Implementasi Energi Surya & Uji Lapangan',
+      evidenceStatus: 'Uji Lapangan & Sosialisasi',
+      flow: ['Panel Surya & Controller', 'Baterai DC 12V', 'Kontrol Irigasi', 'Lahan Kelompok Tani'],
       points: [
-        '<b>Penggabungan Kuota Multi-Akun:</b> Menampilkan total kapasitas dari beberapa akun Google Drive yang terhubung dalam satu tampilan terpusat.',
-        '<b>Chunking &amp; Distribusi Otomatis:</b> Memecah berkas dan menyalurkannya ke node akun dengan sisa ruang penyimpanan yang tersedia.',
-        '<b>Antarmuka Pengelolaan Berkas:</b> Dibangun dengan Next.js dan TypeScript untuk memudahkan unggah, penelusuran, dan pemantauan kuota gabungan.'
+        '<b>Catu Daya Energi Surya Mandiri:</b> Memanfaatkan panel surya, solar charge controller, MCB proteksi DC, dan baterai 12V agar sistem irigasi tetap berjalan di area lahan tanpa listrik PLN.',
+        '<b>Otomasi Irigasi Lahan:</b> Mengintegrasikan modul pengendali untuk mengatur penyaluran air irigasi secara otomatis bagi lahan pertanian kelompok tani.',
+        '<b>Sosialisasi & Pengujian Lapangan:</b> Diuji langsung bersama tim PKM LPPM Universitas Lampung dan disosialisasikan kepada Kelompok Tani Margodadi Farm (Agustus 2026).'
       ],
-      stack: ['TypeScript', 'Next.js', 'Google Drive API', 'OAuth 2.0'],
-      links: [
-        { text: 'Lihat Kode ↗', url: 'https://github.com/kurokana/9drive', primary: true }
-      ]
+      media: [
+        { src: 'assets/img/projects/05-smart-farming-surya-margodadi/panel-surya-smart-farming-margodadi.webp', w: 1280, h: 960, caption: 'Unit Panel Surya, Box Controller & Baterai DC di Lahan' },
+        { src: 'assets/img/projects/05-smart-farming-surya-margodadi/pengujian-controller-irigasi-surya.webp', w: 1280, h: 960, caption: 'Pengujian Rangkaian Controller & Tegangan di Lapangan' },
+        { src: 'assets/img/projects/05-smart-farming-surya-margodadi/sosialisasi-kelompok-tani-margodadi.webp', w: 1280, h: 960, caption: 'Demonstrasi Alat Bersama Kelompok Tani Margodadi' },
+        { src: 'assets/img/projects/05-smart-farming-surya-margodadi/tim-pkm-smart-farming-margodadi.webp', w: 1280, h: 960, caption: 'Tim Pengabdian LPPM Unila di Margodadi Farm' }
+      ],
+      stack: ['IoT', 'Panel Surya', 'Solar Charge Controller', 'Otomasi Irigasi'],
+      links: [{ text: 'Diskusikan Proyek', url: '#kontak', primary: true }]
     },
-    'photobioreactor': {
-      title: 'IoT Photobioreactor Membran',
-      stamp: 'RISET',
-      cat: 'Riset • Bioteknologi & IoT',
-      desc: 'Sistem instrumentasi dan kendali otomatis untuk riset fotobioreaktor membran pada budidaya mikroalga Chlorella sorokiniana. Memantau parameter kultur secara kontinu dan mengatur siklus pembersihan membran (backwash).',
-      evidenceTitle: 'Alur Telemetri & Kontrol Riset',
-      evidenceStatus: 'Riset Laboratorium',
-      flow: ['Sensor pH, DO & Turbiditas', 'Mikrokontroler', 'MQTT & FastAPI', 'Pompa Backwash'],
+    'tiket-ttd-elektro': {
+      title: 'SiTeJo — Tiket Tanda Tangan Jurusan Teknik Elektro',
+      stamp: 'MATAKULIAH',
+      cat: 'Proyek Matakuliah • Jurusan Teknik Elektro Unila',
+      desc: 'Sistem informasi ticketing digital untuk pengajuan, peninjauan, dan persetujuan surat yang membutuhkan tanda tangan dosen di Jurusan Teknik Elektro Universitas Lampung, dilengkapi fitur verifikasi nomor surat.',
+      evidenceTitle: 'Alur Pengajuan & Persetujuan Multi-Peran',
+      evidenceStatus: 'Studi Kasus Akademik',
+      flow: ['Mahasiswa Buat Tiket', 'Tinjauan & ACC Dosen', 'Admin Proses Prioritas', 'Verifikasi Nomor Surat'],
       points: [
-        '<b>Pemantauan Parameter Kultur:</b> Membaca kondisi pH, kadar oksigen terlarut (DO), dan tingkat kekeruhan (turbiditas) media kultur secara berkala.',
-        '<b>Siklus Backwash Otomatis:</b> Mengaktifkan pompa pembersih membran ketika nilai turbiditas melewati ambang batas untuk mengurangi penyumbatan (bio-fouling).',
-        '<b>Pencatatan Data Eksperimen:</b> Mengirimkan telemetri sensor melalui protokol MQTT ke backend Python FastAPI guna keperluan analisis riset.'
+        '<b>Dashboard Mahasiswa:</b> Memudahkan pengajuan tiket surat baru serta pemantauan status secara terstruktur (Menunggu, Sedang Ditinjau, Disetujui, Ditolak, hingga Selesai).',
+        '<b>Panel Tinjauan Dosen:</b> Menyajikan daftar tiket yang memerlukan perhatian dan persetujuan tanda tangan dari dosen pembimbing maupun penguji.',
+        '<b>Dashboard Admin &amp; Verifikasi Surat:</b> Mengelompokkan tiket berdasarkan tingkat prioritas (Tinggi, Sedang, Rendah) dan menyediakan fitur publik verifikasi nomor surat.'
       ],
-      stack: ['C++', 'Python', 'FastAPI', 'MQTT'],
-      links: [{ text: 'Diskusikan Riset', url: '#kontak', primary: true }]
+      media: [
+        { src: 'assets/img/projects/06-tiket-ttd-teknik-elektro/halaman-utama-sitejo-teknik-elektro.webp', w: 1280, h: 736, caption: 'Halaman Utama SiTeJo & Verifikasi Nomor Surat' },
+        { src: 'assets/img/projects/06-tiket-ttd-teknik-elektro/dashboard-mahasiswa-sitejo.webp', w: 1280, h: 730, caption: 'Dashboard Mahasiswa — Pengajuan & Status Tiket' },
+        { src: 'assets/img/projects/06-tiket-ttd-teknik-elektro/dashboard-dosen-sitejo.webp', w: 1280, h: 726, caption: 'Dashboard Dosen — Tinjauan Tiket Menunggu' },
+        { src: 'assets/img/projects/06-tiket-ttd-teknik-elektro/dashboard-admin-sitejo.webp', w: 1280, h: 732, caption: 'Dashboard Admin — Pemrosesan Berdasarkan Prioritas' }
+      ],
+      stack: ['Ticketing System', 'Multi-Role RBAC', 'Verifikasi Surat'],
+      links: [{ text: 'Tanya Detail Proyek', url: '#kontak', primary: true }]
     },
-    'smartroom': {
-      title: 'SmartRoom ESP32',
-      stamp: 'FIRMWARE',
-      cat: 'Firmware Embedded & FreeRTOS',
-      desc: 'Firmware otomasi ruangan berbasis mikrokontroler ESP32 dengan arsitektur FreeRTOS. Mengelola pembacaan sensor lingkungan, penjadwalan berbasis timer interrupt, kontrol relay perangkat listrik, serta komunikasi MQTT secara paralel.',
-      evidenceTitle: 'Arsitektur Task & Keandalan',
-      evidenceStatus: 'Firmware Aktif',
-      flow: ['Task Sensor & Timer', 'Task MQTT & Jaringan', 'Antrean FreeRTOS', 'Kontrol Relay'],
+    'ecommerce-beutify': {
+      title: 'E-Commerce Beutify (Beauty Store)',
+      stamp: 'MATAKULIAH',
+      cat: 'Proyek Matakuliah • E-Commerce Penjualan Kosmetik',
+      desc: 'Aplikasi web e-commerce penjualan produk kosmetik dan skincare (Beutify Beauty Store) yang menyediakan etalase pencarian produk, manajemen akun pelanggan, sistem voucher promo, serta panel administrator toko terpusat.',
+      evidenceTitle: 'Fitur Etalase & Manajemen Toko',
+      evidenceStatus: 'Studi Kasus Akademik',
+      flow: ['Katalog & Pencarian', 'Akun & Voucher Promo', 'Pesanan Pelanggan', 'Dashboard Admin'],
       points: [
-        '<b>Pemisahan Task FreeRTOS:</b> Memisahkan eksekusi pembacaan sensor, timer interrupt, dan komunikasi jaringan ke task berbeda agar respons kontrol tetap stabil.',
-        '<b>Penjadwalan &amp; Kendali Relay:</b> Mengatur nyala-mati perangkat ruangan baik melalui jadwal otomatis maupun perintah jarak jauh via MQTT.',
-        '<b>Arsitektur Non-Blocking:</b> Dirancang agar gangguan koneksi jaringan tidak menghentikan fungsi kontrol utama di sisi mikrokontroler.'
+        '<b>Etalase Kosmetik &amp; Pencarian:</b> Menampilkan daftar produk berdasarkan merek dan kategori skincare/makeup dengan fitur pencarian cepat serta banner promosi.',
+        '<b>Manajemen Katalog Skala Penuh:</b> Panel admin mengelola lebih dari 100 entri produk beserta relasi merek, kategori, dan voucher diskon.',
+        '<b>Pengelolaan Pesanan &amp; Laporan:</b> Menyediakan ringkasan pesanan masuk, manajemen pengguna, rekap pendapatan, dan laporan penjualan toko.'
       ],
-      stack: ['C++', 'FreeRTOS', 'ESP32', 'MQTT'],
-      links: [
-        { text: 'Lihat Kode ↗', url: 'https://github.com/kurokana/SmartRoomESP32', primary: true }
-      ]
+      media: [
+        { src: 'assets/img/projects/07-ecommerce-beutify/etalase-ecommerce-beutify.webp', w: 1280, h: 742, caption: 'Halaman Etalase & Pencarian Produk Beutify' },
+        { src: 'assets/img/projects/07-ecommerce-beutify/dashboard-admin-beutify.webp', w: 1280, h: 736, caption: 'Dashboard Admin — Kelola Produk, Merek, Voucher & Pesanan' }
+      ],
+      stack: ['E-Commerce', 'Katalog Produk', 'Voucher System', 'Admin Dashboard'],
+      links: [{ text: 'Tanya Detail Proyek', url: '#kontak', primary: true }]
     },
-    'segmentasi-citra': {
-      title: 'Segmentasi Citra Digital',
-      stamp: 'CV',
-      cat: 'Pengolahan Citra Digital',
-      desc: 'Implementasi pipeline pengolahan citra digital menggunakan Python dan OpenCV untuk mengisolasi objek target dari latar belakang melalui pemisahan ruang warna, thresholding Otsu, penyaringan morfologi, dan ekstraksi fitur.',
-      evidenceTitle: 'Tahapan Pipeline Citra',
-      evidenceStatus: 'Repositori Publik',
-      flow: ['Input Citra RGB', 'Konversi Ruang Warna', 'Otsu Thresholding', 'Morfologi & Fitur'],
+    'tracking-jasa-perbaikan': {
+      title: 'HIRAWR — Pencatatan & Tracking Jasa Perbaikan',
+      stamp: 'MATAKULIAH',
+      cat: 'Proyek Matakuliah • Layanan Servis Elektronik',
+      desc: 'Sistem layanan penjualan elektronik sekaligus pencatatan dan pelacakan order jasa perbaikan perangkat (laptop, komputer, dan smartphone) yang menghubungkan pelanggan, admin penugasan, dan teknisi.',
+      evidenceTitle: 'Alur Work Order & Pelacakan Servis',
+      evidenceStatus: 'Studi Kasus Akademik',
+      flow: ['Order Layanan Pelanggan', 'Admin Cek & Pembayaran', 'Penugasan Teknisi', 'Tracking Work Order'],
       points: [
-        '<b>Segmentasi Berbasis Warna:</b> Memisahkan area objek dengan memanfaatkan transformasi ruang warna sebelum proses binerisasi.',
-        '<b>Thresholding Adaptif Otsu:</b> Menentukan nilai ambang binerisasi secara otomatis untuk memisahkan objek dari latar belakang.',
-        '<b>Pembersihan Morfologi &amp; Ekstraksi Fitur:</b> Mengurangi noise pada hasil segmentasi serta menghitung karakteristik area dan kontur objek.'
+        '<b>Portal Layanan &amp; Katalog Servis:</b> Menampilkan layanan perbaikan laptop, komputer, dan smartphone beserta sistem registrasi dan login pelanggan.',
+        '<b>Dashboard Admin Terpadu:</b> Mengelola statistik pemesanan, konfirmasi pembayaran, rekap pemasukan, log aktivitas, dan penugasan order ke teknisi.',
+        '<b>Panel Kerja Teknisi:</b> Halaman khusus teknisi untuk menerima daftar work order yang ditugaskan dan memperbarui progres pengerjaan servis.'
       ],
-      stack: ['Python', 'OpenCV', 'NumPy'],
-      links: [
-        { text: 'Lihat Kode ↗', url: 'https://github.com/kurokana/Segmentasi', primary: true }
-      ]
+      media: [
+        { src: 'assets/img/projects/08-tracking-jasa-perbaikan/halaman-utama-hirawr-servis.webp', w: 1280, h: 734, caption: 'Halaman Utama Layanan Elektronik & Jasa Perbaikan HIRAWR' },
+        { src: 'assets/img/projects/08-tracking-jasa-perbaikan/dashboard-admin-jasa-perbaikan.webp', w: 1280, h: 734, caption: 'Dashboard Admin — Penugasan Teknisi & Rekap Pemasukan' },
+        { src: 'assets/img/projects/08-tracking-jasa-perbaikan/dashboard-teknisi-work-order.webp', w: 1280, h: 732, caption: 'Dashboard Teknisi — Daftar Pesanan & Work Orders' }
+      ],
+      stack: ['Laravel', 'Admin Panel', 'Teknisi Work Order', 'Tracking Status'],
+      links: [{ text: 'Tanya Detail Proyek', url: '#kontak', primary: true }]
     }
   };
 
@@ -200,6 +234,57 @@
   var modalCat = document.getElementById('modal-cat');
   var modalContent = document.getElementById('modal-content');
   var lastFocusedEl = null;
+
+  var lightbox = document.getElementById('img-lightbox');
+  var lightboxBackdrop = document.getElementById('lightbox-backdrop');
+  var lightboxCloseBtn = document.getElementById('lightbox-close-btn');
+  var lightboxPrev = document.getElementById('lightbox-prev');
+  var lightboxNext = document.getElementById('lightbox-next');
+  var lightboxImg = document.getElementById('lightbox-img');
+  var lightboxCaption = document.getElementById('lightbox-caption');
+  var lightboxCounter = document.getElementById('lightbox-counter');
+  var currentMediaList = [];
+  var currentMediaIndex = 0;
+  var lastGalleryTrigger = null;
+
+  function updateLightboxView() {
+    if (!currentMediaList.length || !lightboxImg) return;
+    var item = currentMediaList[currentMediaIndex];
+    lightboxImg.src = item.src;
+    lightboxImg.alt = item.caption || 'Dokumentasi proyek';
+    if (lightboxCaption) lightboxCaption.textContent = item.caption || '';
+    if (lightboxCounter) lightboxCounter.textContent = (currentMediaIndex + 1) + ' / ' + currentMediaList.length;
+    var single = currentMediaList.length <= 1;
+    if (lightboxPrev) lightboxPrev.hidden = single;
+    if (lightboxNext) lightboxNext.hidden = single;
+  }
+
+  function openLightbox(mediaList, index, triggerEl) {
+    if (!lightbox || !mediaList || !mediaList.length) return;
+    currentMediaList = mediaList;
+    currentMediaIndex = index || 0;
+    lastGalleryTrigger = triggerEl || document.activeElement;
+    updateLightboxView();
+    lightbox.classList.add('open');
+    lightbox.setAttribute('aria-hidden', 'false');
+    if (lightboxCloseBtn) lightboxCloseBtn.focus();
+  }
+
+  function closeLightbox() {
+    if (!lightbox || !lightbox.classList.contains('open')) return;
+    lightbox.classList.remove('open');
+    lightbox.setAttribute('aria-hidden', 'true');
+    if (lightboxImg) lightboxImg.src = '';
+    if (lastGalleryTrigger && typeof lastGalleryTrigger.focus === 'function') {
+      lastGalleryTrigger.focus();
+    }
+  }
+
+  function stepLightbox(delta) {
+    if (!currentMediaList.length) return;
+    currentMediaIndex = (currentMediaIndex + delta + currentMediaList.length) % currentMediaList.length;
+    updateLightboxView();
+  }
 
   function renderModal(p) {
     if (!p) return;
@@ -221,6 +306,21 @@
       pointsHtml = '<ul class="evidence-points">' +
         p.points.map(function (pt) { return '<li>' + pt + '</li>'; }).join('') +
       '</ul>';
+    }
+
+    var galleryHtml = '';
+    if (p.media && p.media.length) {
+      galleryHtml = '<div class="modal-gallery">' +
+        '<div class="gallery-head"><b>Dokumentasi &amp; Tangkapan Layar</b><span>' + p.media.length + ' foto (klik untuk perbesar)</span></div>' +
+        '<div class="gallery-grid">' +
+        p.media.map(function (item, idx) {
+          return '<button type="button" class="gallery-item" data-media-index="' + idx + '">' +
+            '<span class="gallery-thumb"><img src="' + item.src + '" alt="' + item.caption + '" loading="lazy" decoding="async"></span>' +
+            '<span class="gallery-caption">' + item.caption + '</span>' +
+          '</button>';
+        }).join('') +
+        '</div>' +
+      '</div>';
     }
 
     var stackHtml = '';
@@ -256,20 +356,24 @@
         flowHtml +
         pointsHtml +
       '</div>' +
+      galleryHtml +
       '<div class="modal-footer">' +
         stackHtml +
         linksHtml +
       '</div>';
 
-    // Hook internal close buttons in content
-    var dismissBtns = modalContent.querySelectorAll('.modal-dismiss-btn');
-    dismissBtns.forEach(function (btn) {
-      btn.addEventListener('click', closeModal);
+    modalContent.querySelectorAll('.gallery-item').forEach(function (gBtn) {
+      gBtn.addEventListener('click', function () {
+        var idx = parseInt(gBtn.getAttribute('data-media-index'), 10) || 0;
+        openLightbox(p.media, idx, gBtn);
+      });
     });
 
-    // If there's an internal #kontak link, close modal on click
-    var internalLinks = modalContent.querySelectorAll('a[href^="#"]');
-    internalLinks.forEach(function (a) {
+    modalContent.querySelectorAll('.modal-dismiss-btn').forEach(function (btnEl) {
+      btnEl.addEventListener('click', closeModal);
+    });
+
+    modalContent.querySelectorAll('a[href^="#"]').forEach(function (a) {
       a.addEventListener('click', function () {
         closeModal();
       });
@@ -290,6 +394,7 @@
 
   function closeModal() {
     if (!modal || !modal.classList.contains('open')) return;
+    closeLightbox();
     modal.classList.remove('open');
     modal.setAttribute('aria-hidden', 'true');
     document.documentElement.style.overflow = '';
@@ -299,11 +404,9 @@
     }
   }
 
-  // Hook all project cards
   document.querySelectorAll('.grid .paper[data-project]').forEach(function (card) {
     var id = card.getAttribute('data-project');
     card.addEventListener('click', function (e) {
-      // Don't trigger if clicked directly on an external anchor link inside card
       if (e.target.closest('a')) return;
       openModal(id, card);
     });
@@ -317,7 +420,6 @@
     });
   });
 
-  // Direct links inside cards stop propagation
   document.querySelectorAll('.grid .paper .links a').forEach(function (a) {
     a.addEventListener('click', function (e) {
       e.stopPropagation();
@@ -327,7 +429,17 @@
   if (modalCloseBtn) modalCloseBtn.addEventListener('click', closeModal);
   if (modalBackdrop) modalBackdrop.addEventListener('click', closeModal);
 
+  if (lightboxCloseBtn) lightboxCloseBtn.addEventListener('click', closeLightbox);
+  if (lightboxBackdrop) lightboxBackdrop.addEventListener('click', closeLightbox);
+  if (lightboxPrev) lightboxPrev.addEventListener('click', function () { stepLightbox(-1); });
+  if (lightboxNext) lightboxNext.addEventListener('click', function () { stepLightbox(1); });
+
   window.addEventListener('keydown', function (e) {
+    if (lightbox && lightbox.classList.contains('open')) {
+      if (e.key === 'Escape') { closeLightbox(); return; }
+      if (e.key === 'ArrowLeft') { stepLightbox(-1); return; }
+      if (e.key === 'ArrowRight') { stepLightbox(1); return; }
+    }
     if (e.key === 'Escape' && modal && modal.classList.contains('open')) {
       closeModal();
     }

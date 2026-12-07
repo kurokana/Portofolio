@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://kurokana.github.io/Portofolio/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://kurokana.github.io/Portofolio/assets/img/og-cover.png</image:loc>
+      <image:title>Portofolio Muhammad Faisal — Software Engineer</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://kurokana.github.io/Portofolio/assets/img/projects/01-virtual-guide-margodadi/portal-layanan-pekon-margodadi.webp</image:loc>
+      <image:title>Virtual Guide Pekon Margodadi — Portal Layanan Cerdas</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://kurokana.github.io/Portofolio/assets/img/projects/02-persuratan-rsba-pkcs12/portal-verifikasi-surat-rsba-pkcs12.webp</image:loc>
+      <image:title>Sistem Persuratan RS Bintang Amin (PKCS#12)</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://kurokana.github.io/Portofolio/assets/img/projects/03-display-antrian-rs/display-ketersediaan-kamar-rsba.webp</image:loc>
+      <image:title>Sistem Display Antrian dan Ruang RS Bintang Amin</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://kurokana.github.io/Portofolio/assets/img/projects/04-kotak-sampah-iot-ponpes/penyerahan-kotak-sampah-iot-ponpes.webp</image:loc>
+      <image:title>Kotak Sampah Pintar IoT Ponpes Al-Asy'ariah Margodadi</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://kurokana.github.io/Portofolio/assets/img/projects/05-smart-farming-surya-margodadi/panel-surya-smart-farming-margodadi.webp</image:loc>
+      <image:title>Smart Farming Energi Surya Desa Margodadi Pringsewu</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://kurokana.github.io/Portofolio/assets/img/projects/06-tiket-ttd-teknik-elektro/halaman-utama-sitejo-teknik-elektro.webp</image:loc>
+      <image:title>SiTeJo — Tiket Tanda Tangan Jurusan Teknik Elektro Unila</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://kurokana.github.io/Portofolio/assets/img/projects/07-ecommerce-beutify/etalase-ecommerce-beutify.webp</image:loc>
+      <image:title>E-Commerce Beutify Beauty Store</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://kurokana.github.io/Portofolio/assets/img/projects/08-tracking-jasa-perbaikan/halaman-utama-hirawr-servis.webp</image:loc>
+      <image:title>HIRAWR — Sistem Pencatatan dan Tracking Jasa Perbaikan</image:title>
+    </image:image>
+  </url>
+</urlset>
